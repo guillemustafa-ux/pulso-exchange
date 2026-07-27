@@ -46,3 +46,7 @@ npm-debug.log*
 test-results/
 playwright-report/
 apps/web/test-deps-install.log
+
+# bitacora-build (borradores locales, no publicar en el repo)
+borradores/
+.bitacora-estado.json
