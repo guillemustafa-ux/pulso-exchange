@@ -1,6 +1,11 @@
 # PULSO
 
 [![CI](https://github.com/guillemustafa-ux/pulso-exchange/actions/workflows/ci.yml/badge.svg)](https://github.com/guillemustafa-ux/pulso-exchange/actions/workflows/ci.yml)
+![Tests](https://img.shields.io/badge/tests-20%20passing-brightgreen)
+![Solidity](https://img.shields.io/badge/Solidity-Foundry-363636?logo=solidity)
+![React](https://img.shields.io/badge/React-Vite%20%2B%20TS-61DAFB?logo=react)
+![FastAPI](https://img.shields.io/badge/FastAPI-Python-009688?logo=fastapi)
+![i18n](https://img.shields.io/badge/i18n-ES%20%7C%20EN%20%7C%20PT-blueviolet)
 
 **ES** — PULSO es un exchange cripto *non-custodial* de demostración: mercado en vivo,
 ranking DeFi, comparador Earn Argentina, staking on-chain en Sepolia, bots de paper
@@ -11,6 +16,16 @@ claves ni pide tu seed.
 rankings, an Argentina "Earn" comparator, on-chain staking on Sepolia, paper-trading
 bots and an AI assistant — all served through our own backend that never touches your
 keys or asks for your seed phrase.
+
+## En vivo
+
+- **dApp:** [pulso-exchange.vercel.app](https://pulso-exchange.vercel.app)
+- **Red:** Sepolia
+
+| Contrato | Dirección | Estado |
+|---|---|---|
+| `PulsoToken` | [`0xe8D2f470b0f2F79D025658f825dF1F2aBA3ADB75`](https://sepolia.etherscan.io/address/0xe8D2f470b0f2F79D025658f825dF1F2aBA3ADB75) | Verificado, activo (v2) |
+| `PulsoStaking` | [`0x6006EA579603439e22fb090bD5233f1f6fba06df`](https://sepolia.etherscan.io/address/0x6006EA579603439e22fb090bD5233f1f6fba06df) | Verificado, activo (v2) |
 
 ## Arquitectura
 
