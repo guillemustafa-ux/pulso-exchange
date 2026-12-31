@@ -1,9 +1,9 @@
 # Ficha de Google Play — textos listos para pegar
 
-## Título (máx 30 caracteres — este tiene 20)
+## Título (máx 30 caracteres — este tiene 12)
 
 ```
-PULSO: Mercado Cripto
+Pulso Cripto
 ```
 
 ## Descripción corta (máx 80 caracteres — esta tiene 78)
@@ -20,7 +20,7 @@ Precios cripto en tiempo real, conversor a ARS, alertas y educación. Sin custod
 ## Descripción completa (máx 4000 caracteres)
 
 ```
-PULSO es tu ventana al mercado cripto: precios en tiempo real, herramientas de análisis y educación — todo sin pedirte nunca tus fondos ni tu seed phrase.
+Pulso Cripto es tu ventana al mercado cripto: precios en tiempo real, herramientas de análisis y educación — todo sin pedirte nunca tus fondos ni tu seed phrase.
 
 🔴 PRECIOS EN TIEMPO REAL
 Top 100 de criptomonedas por capitalización con streaming de precios en vivo. Sin refrescar, sin esperar: el precio se mueve solo en tu pantalla.
@@ -44,10 +44,10 @@ Creá alertas de suba o baja para cualquier moneda. La app te avisa cuando el pr
 Probá estrategias DCA, Grid y cruce de medias con capital 100% simulado. Aprendé cómo operan los bots sin poner dinero real.
 
 🔒 NON-CUSTODIAL, DE VERDAD
-PULSO nunca custodia fondos, nunca pide tu seed phrase y no requiere registro. Las funciones on-chain (staking de demostración) corren en la testnet Sepolia, sin dinero real.
+Pulso Cripto nunca custodia fondos, nunca pide tu seed phrase y no requiere registro. Las funciones on-chain (staking de demostración) corren en la testnet Sepolia, sin dinero real.
 
 ⚠️ IMPORTANTE
-PULSO es una plataforma educativa y de seguimiento de mercado. No es un exchange real, no ejecuta órdenes de compra/venta con dinero real y nada de lo que muestra constituye asesoramiento financiero.
+Pulso Cripto es una plataforma educativa y de seguimiento de mercado. No es un exchange real, no ejecuta órdenes de compra/venta con dinero real y nada de lo que muestra constituye asesoramiento financiero.
 ```
 
 ## Categoría y datos de la ficha

@@ -15,8 +15,8 @@ export default defineConfig({
     VitePWA({
       registerType: 'autoUpdate',
       manifest: {
-        name: 'PULSO — Exchange non-custodial',
-        short_name: 'PULSO',
+        name: 'Pulso Cripto',
+        short_name: 'Pulso Cripto',
         description:
           'Exchange non-custodial de demostración: precios en vivo, staking on-chain en Sepolia y bots de paper trading.',
         lang: 'es',

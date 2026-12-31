@@ -33,7 +33,7 @@ Piezas que viven en otro lado:
 ## Publicar en Play — pasos de Guille
 
 1. **Cuenta**: [play.google.com/console/signup](https://play.google.com/console/signup) — USD 25 única vez, cuenta personal.
-2. **Crear app**: "PULSO", idioma español (Latinoamérica), tipo App, gratis.
+2. **Crear app**: "Pulso Cripto", idioma español (Latinoamérica), tipo App, gratis.
 3. **Ficha**: pegar textos de `listing/ficha-play.md`, subir feature graphic y screenshots.
 4. **Política de privacidad**: pegar la URL de arriba.
 5. **Content rating / Data safety**: cuestionarios — declarar que NO se recolectan

@@ -17,7 +17,7 @@ const projectId: string = import.meta.env.VITE_WALLETCONNECT_PROJECT_ID ?? 'puls
  * L2 todavía.
  */
 export const wagmiConfig = getDefaultConfig({
-  appName: 'PULSO Exchange',
+  appName: 'Pulso Cripto',
   appDescription: 'Exchange non-custodial de demostración — Sepolia Testnet',
   projectId,
   chains: [sepolia],

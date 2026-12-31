@@ -26,6 +26,27 @@ test('home: el preview de Mercado muestra el top 3 con precio real', async ({ pa
   await expect(page.getByText(/sin dinero real/).first()).toBeVisible()
 })
 
+test('home: nombre y lema en los tres idiomas, en la vista previa y en la PWA', async ({ page }) => {
+  await page.goto('/')
+  await expect(page).toHaveTitle('Pulso Cripto — Mercado cripto en tiempo real')
+  await expect(page.locator('meta[property="og:site_name"]')).toHaveAttribute('content', 'Pulso Cripto')
+  for (const meta of ['meta[property="og:title"]', 'meta[name="twitter:title"]']) {
+    await expect(page.locator(meta)).toHaveAttribute('content', 'Pulso Cripto — Mercado cripto en tiempo real')
+  }
+  await expect(page.getByRole('heading', { name: 'Aprendé cripto sin arriesgar plata.' })).toBeVisible()
+  await page.locator('button', { hasText: /^EN$/ }).first().click()
+  await expect(page.getByRole('heading', { name: 'Learn crypto without risking money.' })).toBeVisible()
+  await page.locator('button', { hasText: /^PT$/ }).first().click()
+  await expect(page.getByRole('heading', { name: 'Aprenda cripto sem arriscar dinheiro.' })).toBeVisible()
+  const pwa = await (await page.request.get('/manifest.webmanifest')).json()
+  expect([pwa.name, pwa.short_name]).toEqual(['Pulso Cripto', 'Pulso Cripto'])
+  const privacidad = await (await page.request.get('/privacidad.html')).text()
+  expect(privacidad).toContain('<h1>Política de privacidad — Pulso Cripto</h1>')
+  expect(privacidad).not.toContain('PULSO')
+  // El contador de visitas sigue cargado.
+  await expect(page.locator('script[src="/medidor.js"]')).toHaveCount(1)
+})
+
 test('home: "Cómo funciona" abre el onboarding y el CTA lleva a Mercado', async ({ page }) => {
   await page.goto('/')
   await page.getByRole('button', { name: 'Cómo funciona' }).click()
