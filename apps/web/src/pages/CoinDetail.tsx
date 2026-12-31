@@ -83,19 +83,19 @@ export function CoinDetail({ coin, onClose }: CoinDetailProps): JSX.Element {
       autoSize: true,
       layout: {
         background: { type: ColorType.Solid, color: 'transparent' },
-        textColor: '#8B7FAE',
-        fontFamily: 'Inter, system-ui, sans-serif',
+        textColor: '#A3978A',
+        fontFamily: '"IBM Plex Mono", monospace',
         fontSize: 11,
       },
       grid: {
-        vertLines: { color: 'rgba(139, 92, 246, 0.08)' },
-        horzLines: { color: 'rgba(139, 92, 246, 0.08)' },
+        vertLines: { color: 'rgba(243, 236, 221, 0.06)' },
+        horzLines: { color: 'rgba(243, 236, 221, 0.06)' },
       },
-      rightPriceScale: { borderColor: 'rgba(139, 92, 246, 0.22)' },
-      timeScale: { borderColor: 'rgba(139, 92, 246, 0.22)', timeVisible: true, secondsVisible: false },
+      rightPriceScale: { borderColor: 'rgba(243, 236, 221, 0.2)' },
+      timeScale: { borderColor: 'rgba(243, 236, 221, 0.2)', timeVisible: true, secondsVisible: false },
       crosshair: {
-        vertLine: { color: '#A855F7', labelBackgroundColor: '#241748' },
-        horzLine: { color: '#A855F7', labelBackgroundColor: '#241748' },
+        vertLine: { color: '#A3978A', labelBackgroundColor: '#2A201C' },
+        horzLine: { color: '#A3978A', labelBackgroundColor: '#2A201C' },
       },
     })
     chartRef.current = chart
@@ -139,11 +139,11 @@ export function CoinDetail({ coin, onClose }: CoinDetailProps): JSX.Element {
           )
           if (!seriesRef.current) {
             seriesRef.current = chart.addSeries(CandlestickSeries, {
-              upColor: '#22D3EE',
-              downColor: '#F43F5E',
+              upColor: '#8BC061',
+              downColor: '#F2B705',
               borderVisible: false,
-              wickUpColor: '#22D3EE',
-              wickDownColor: '#F43F5E',
+              wickUpColor: '#8BC061',
+              wickDownColor: '#F2B705',
             })
             seriesKindRef.current = 'candlestick'
           }
@@ -158,13 +158,13 @@ export function CoinDetail({ coin, onClose }: CoinDetailProps): JSX.Element {
           const trendPositive = points.length > 1 ? points[points.length - 1].value >= points[0].value : true
           if (!seriesRef.current) {
             seriesRef.current = chart.addSeries(LineSeries, {
-              color: trendPositive ? '#22D3EE' : '#F43F5E',
+              color: trendPositive ? '#8BC061' : '#F2B705',
               lineWidth: 2,
             })
             seriesKindRef.current = 'line'
           } else {
             ;(seriesRef.current as ISeriesApi<'Line'>).applyOptions({
-              color: trendPositive ? '#22D3EE' : '#F43F5E',
+              color: trendPositive ? '#8BC061' : '#F2B705',
             })
           }
           ;(seriesRef.current as ISeriesApi<'Line'>).setData(points)
@@ -216,7 +216,7 @@ export function CoinDetail({ coin, onClose }: CoinDetailProps): JSX.Element {
           exit={{ opacity: 0, y: 12, scale: 0.98 }}
           transition={{ duration: 0.28, ease: [0.16, 1, 0.3, 1] }}
           onClick={(e) => e.stopPropagation()}
-          className="relative flex max-h-[90dvh] w-full max-w-2xl flex-col overflow-y-auto rounded-xl border border-border-default bg-surface-1/95 p-5 shadow-raised backdrop-blur-xl md:p-6"
+          className="relative flex max-h-[90dvh] w-full max-w-2xl flex-col overflow-y-auto rounded-xl border border-border-default bg-surface-1 p-5 shadow-raised md:p-6"
         >
           <button
             type="button"
@@ -268,9 +268,9 @@ export function CoinDetail({ coin, onClose }: CoinDetailProps): JSX.Element {
                 type="button"
                 onClick={() => setInterval_(tf.value)}
                 className={cn(
-                  'rounded-full border px-3 py-1 text-xs font-medium transition-colors duration-150',
+                  'rounded-sm border px-3 py-1 text-xs font-medium transition-colors duration-150',
                   interval === tf.value
-                    ? 'border-border-emphasis bg-brand-gradient text-white'
+                    ? 'border-border-emphasis bg-brand-gradient text-bg-void'
                     : 'border-border-subtle text-text-tertiary hover:border-border-default hover:text-text-secondary',
                 )}
               >

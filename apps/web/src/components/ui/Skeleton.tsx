@@ -11,7 +11,7 @@ const VARIANT_CLASS: Record<SkeletonVariant, string> = {
 
 const SHIMMER_STYLE: CSSProperties = {
   backgroundImage:
-    'linear-gradient(90deg, transparent 0%, rgba(139,92,246,0.16) 42%, rgba(236,72,153,0.22) 50%, rgba(139,92,246,0.16) 58%, transparent 100%)',
+    'linear-gradient(90deg, transparent 0%, rgba(243,236,221,0.08) 42%, rgba(243,236,221,0.14) 50%, rgba(243,236,221,0.08) 58%, transparent 100%)',
   backgroundSize: '200% 100%',
 }
 
@@ -22,7 +22,7 @@ export interface SkeletonProps extends HTMLAttributes<HTMLDivElement> {
 }
 
 /**
- * Placeholder de carga con shimmer violeta→magenta — late al mismo ritmo
+ * Placeholder de carga con shimmer hueso — late al mismo ritmo
  * que el resto del motivo de marca, en vez de un shimmer gris genérico.
  */
 export function Skeleton({ variant = 'text', lines, className, style, ...rest }: SkeletonProps): JSX.Element {

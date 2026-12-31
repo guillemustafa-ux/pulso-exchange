@@ -3,7 +3,7 @@ import { cn } from '../../lib/cn'
 import { color } from '../../tokens'
 
 type SpinnerSize = 'sm' | 'md' | 'lg'
-type SpinnerColor = 'violet' | 'magenta' | 'cyan' | 'white'
+type SpinnerColor = 'violet' | 'magenta' | 'cyan' | 'ink'
 
 const SIZE_PX: Record<SpinnerSize, number> = { sm: 16, md: 24, lg: 40 }
 const RING_PX: Record<SpinnerSize, number> = { sm: 2, md: 3, lg: 4 }
@@ -12,7 +12,7 @@ const RING_COLOR: Record<SpinnerColor, string> = {
   violet: color.brand.violet,
   magenta: color.brand.magenta,
   cyan: color.semantic.positive,
-  white: '#FFFFFF',
+  ink: color.text.inverse,
 }
 
 export interface SpinnerProps {
@@ -24,7 +24,7 @@ export interface SpinnerProps {
 }
 
 /**
- * Ring neón animado — no es un spinner genérico: el arco se desvanece en
+ * Ring animado — no es un spinner genérico: el arco se desvanece en
  * vez de tener un corte duro, como el barrido de un radar/monitor.
  * Respeta `prefers-reduced-motion` (ver globals.css).
  */

@@ -29,8 +29,8 @@ const TIMEFRAMES: { value: KlineInterval; label: string }[] = [
 /** Períodos de las SMA — los MISMOS que usa la estrategia SMA del módulo Bots. */
 const SMA_FAST = 9
 const SMA_SLOW = 21
-const SMA_FAST_COLOR = '#A855F7'
-const SMA_SLOW_COLOR = '#F59E0B'
+const SMA_FAST_COLOR = '#F3ECDD'
+const SMA_SLOW_COLOR = '#55B4E0'
 
 interface OhlcLegend {
   open: number
@@ -88,19 +88,19 @@ export function Trading(): JSX.Element {
       autoSize: true,
       layout: {
         background: { type: ColorType.Solid, color: 'transparent' },
-        textColor: '#8B7FAE',
-        fontFamily: 'Inter, system-ui, sans-serif',
+        textColor: '#A3978A',
+        fontFamily: '"IBM Plex Mono", monospace',
         fontSize: 11,
       },
       grid: {
-        vertLines: { color: 'rgba(139, 92, 246, 0.08)' },
-        horzLines: { color: 'rgba(139, 92, 246, 0.08)' },
+        vertLines: { color: 'rgba(243, 236, 221, 0.06)' },
+        horzLines: { color: 'rgba(243, 236, 221, 0.06)' },
       },
-      rightPriceScale: { borderColor: 'rgba(139, 92, 246, 0.22)' },
-      timeScale: { borderColor: 'rgba(139, 92, 246, 0.22)', timeVisible: true, secondsVisible: false },
+      rightPriceScale: { borderColor: 'rgba(243, 236, 221, 0.2)' },
+      timeScale: { borderColor: 'rgba(243, 236, 221, 0.2)', timeVisible: true, secondsVisible: false },
       crosshair: {
-        vertLine: { color: '#A855F7', labelBackgroundColor: '#241748' },
-        horzLine: { color: '#A855F7', labelBackgroundColor: '#241748' },
+        vertLine: { color: '#A3978A', labelBackgroundColor: '#2A201C' },
+        horzLine: { color: '#A3978A', labelBackgroundColor: '#2A201C' },
       },
     })
 
@@ -249,7 +249,7 @@ export function Trading(): JSX.Element {
           value={symbol}
           onChange={(e) => setSymbol(e.target.value)}
           aria-label={t('trading.pairAria')}
-          className="rounded-lg border border-border-default bg-surface-1 px-3 py-2 text-sm text-text-primary outline-none focus:border-border-emphasis"
+          className="w-full min-w-0 rounded-lg border border-border-default bg-surface-1 px-3 py-2 text-sm sm:w-auto text-text-primary outline-none focus:border-border-emphasis"
         >
           {(coins.length > 0 ? coins : [{ id: 'btc', symbol: 'btc', name: 'Bitcoin' } as CoinMarketItem]).map(
             (c) => (
@@ -273,9 +273,9 @@ export function Trading(): JSX.Element {
               type="button"
               onClick={() => setInterval_(tf.value)}
               className={cn(
-                'rounded-full border px-3 py-1 text-xs font-medium transition-colors duration-150',
+                'rounded-sm border px-3 py-1 text-xs font-medium transition-colors duration-150',
                 interval === tf.value
-                  ? 'border-border-emphasis bg-brand-gradient text-white'
+                  ? 'border-border-emphasis bg-brand-gradient text-bg-void'
                   : 'border-border-subtle text-text-tertiary hover:border-border-default hover:text-text-secondary',
               )}
             >
@@ -287,7 +287,7 @@ export function Trading(): JSX.Element {
             onClick={toggleSma}
             aria-pressed={showSma}
             className={cn(
-              'rounded-full border px-3 py-1 text-xs font-medium transition-colors duration-150',
+              'rounded-sm border px-3 py-1 text-xs font-medium transition-colors duration-150',
               showSma
                 ? 'border-border-emphasis text-text-primary'
                 : 'border-border-subtle text-text-muted hover:text-text-secondary',

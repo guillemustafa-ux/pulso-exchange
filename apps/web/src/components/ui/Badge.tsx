@@ -8,9 +8,9 @@ const VARIANT_CLASS: Record<BadgeVariant, string> = {
   success: 'bg-positive/10 text-positive border-positive/25',
   danger: 'bg-negative/10 text-negative border-negative/25',
   neutral: 'bg-text-tertiary/10 text-text-tertiary border-border-subtle',
-  info: 'bg-violet/10 text-violet border-violet/25',
-  // Cian = "lo vivo": datos fluyendo en tiempo real. Mismo tono que positive
-  // a propósito — en PULSO el turquesa siempre significa movimiento.
+  info: 'bg-violet/10 text-text-primary border-violet/25',
+  // Verde = "lo vivo": datos fluyendo en tiempo real, el mismo punto verde
+  // que usa la web de Pulso para lo que está en línea.
   realtime: 'bg-positive/10 text-positive border-positive/25',
 }
 
@@ -49,7 +49,7 @@ export function Badge({
   return (
     <span
       className={cn(
-        'inline-flex items-center rounded-full border font-medium font-sans tabular-nums',
+        'inline-flex items-center rounded-sm border font-medium pulso-etiqueta tabular-nums',
         'whitespace-nowrap',
         VARIANT_CLASS[variant],
         SIZE_CLASS[size],

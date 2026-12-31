@@ -209,7 +209,7 @@ export function Table<T>({
                   className={cn(
                     'border-b border-border-subtle last:border-0 transition-colors duration-150',
                     onRowClick &&
-                      'cursor-pointer hover:bg-surface-2/50 focus-visible:outline-none focus-visible:bg-surface-2/60 focus-visible:shadow-[inset_0_0_0_2px_rgba(168,85,247,0.55)]',
+                      'cursor-pointer hover:bg-surface-2/50 focus-visible:outline-none focus-visible:bg-surface-2/60 focus-visible:shadow-[inset_0_0_0_2px_#FF5B35]',
                   )}
                 >
                   {columns.map((column) => (

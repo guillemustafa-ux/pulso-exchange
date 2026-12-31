@@ -37,7 +37,7 @@ const REFRESH_INTERVAL_MS = 5 * 60_000
 
 // ---------------------------------------------------------------------------
 // Fear & Greed — bandas de color (spec): 0-25 rojo, 26-50 naranja, 51-75
-// verde claro, 76-100 semantic.positive (cian, tal como lo define la marca).
+// verde claro, 76-100 semantic.positive.
 // ---------------------------------------------------------------------------
 
 interface GaugeBand {
@@ -49,8 +49,8 @@ interface GaugeBand {
 
 const GAUGE_BANDS: GaugeBand[] = [
   { min: 0, max: 25, hex: color.semantic.negative, labelKey: 'trends.bands.extremeFear' },
-  { min: 25, max: 50, hex: '#F97316', labelKey: 'trends.bands.fear' },
-  { min: 50, max: 75, hex: '#4ADE80', labelKey: 'trends.bands.greed' },
+  { min: 25, max: 50, hex: '#E8D27A', labelKey: 'trends.bands.fear' },
+  { min: 50, max: 75, hex: '#B9D69D', labelKey: 'trends.bands.greed' },
   { min: 75, max: 100, hex: color.semantic.positive, labelKey: 'trends.bands.extremeGreed' },
 ]
 
@@ -176,11 +176,11 @@ function FearGreedHistoryChart({ data }: { data: FearGreedItem[] }): JSX.Element
         <AreaChart data={chartData} margin={{ top: 8, right: 4, left: -20, bottom: 0 }}>
           <defs>
             <linearGradient id="fngHistoryGradient" x1="0" y1="0" x2="0" y2="1">
-              <stop offset="0%" stopColor={color.brand.violet} stopOpacity={0.45} />
-              <stop offset="100%" stopColor={color.brand.violet} stopOpacity={0} />
+              <stop offset="0%" stopColor={color.text.primary} stopOpacity={0.1} />
+              <stop offset="100%" stopColor={color.text.primary} stopOpacity={0.1} />
             </linearGradient>
           </defs>
-          <CartesianGrid strokeDasharray="3 3" stroke="rgba(139,92,246,0.12)" vertical={false} />
+          <CartesianGrid stroke="rgba(243,236,221,0.08)" vertical={false} />
           <XAxis
             dataKey="date"
             tick={{ fontSize: 10, fill: color.text.tertiary }}
@@ -210,7 +210,7 @@ function FearGreedHistoryChart({ data }: { data: FearGreedItem[] }): JSX.Element
           <Area
             type="monotone"
             dataKey="value"
-            stroke={color.brand.violet}
+            stroke={color.text.primary}
             strokeWidth={2}
             fill="url(#fngHistoryGradient)"
           />
@@ -251,7 +251,7 @@ function BtcDominanceDonut({ btcDominance }: { btcDominance: number | null }): J
             isAnimationActive={hasValue}
           >
             <Cell key="btc" fill={hasValue ? BTC_ORANGE : color.surface[3]} />
-            <Cell key="rest" fill="rgba(139,92,246,0.16)" />
+            <Cell key="rest" fill="rgba(243,236,221,0.14)" />
           </Pie>
         </PieChart>
       </ResponsiveContainer>

@@ -13,6 +13,10 @@ export interface PulseIconProps {
   'aria-hidden'?: boolean
 }
 
+/** El latido dibujado a mano de la web de Pulso (`pulso-web`), tal cual. */
+const LATIDO_PATH =
+  'M0 28 L26 28 C30 28 31 24.5 34 24.5 C37 24.5 38 28 42 28 L51 28 L56 33 L62 6 L68 45 L73 23 L78 28 C85 28 87 20.5 92 20.5 C97 20.5 99 28 105 28 L150 28'
+
 /**
  * Isotipo de marca de PULSO: una traza de electrocardiograma.
  * Es el motivo que conecta el nombre del producto ("laten con el mercado")
@@ -23,16 +27,16 @@ export function PulseIcon({ className, variant = 'beat', ...rest }: PulseIconPro
 
   return (
     <svg
-      viewBox="0 0 48 24"
+      viewBox={isBeat ? '0 0 150 50' : '0 0 48 24'}
       fill="none"
       className={cn(isBeat && 'animate-pulso-beat', className)}
       aria-hidden={rest['aria-hidden'] ?? true}
     >
       {isBeat ? (
         <path
-          d="M1 12H13L17 3L22 21L26 6L29.5 12H47"
+          d={LATIDO_PATH}
           stroke="currentColor"
-          strokeWidth="2.5"
+          strokeWidth="5"
           strokeLinecap="round"
           strokeLinejoin="round"
         />

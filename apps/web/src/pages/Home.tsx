@@ -8,7 +8,6 @@ import { Card, CardHeader, CardTitle } from '../components/ui/Card'
 import { Badge } from '../components/ui/Badge'
 import { Button } from '../components/ui/Button'
 import { Skeleton } from '../components/ui/Skeleton'
-import { PulseIcon } from '../components/icons/PulseIcon'
 import { HowItWorksModal } from '../components/HowItWorksModal'
 import { fetchTop100 } from '../services/api'
 import type { CoinMarketItem } from '../services/api'
@@ -66,21 +65,21 @@ export function Home(): JSX.Element {
   }, [])
 
   return (
-    <div className="mx-auto flex max-w-5xl flex-col gap-16">
+    <div className="pulso-portada mx-auto max-w-6xl">
       <motion.section
         initial={{ opacity: 0, y: 12 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.5, ease: [0.16, 1, 0.3, 1] }}
-        className="flex flex-col items-center gap-6 pb-4 pt-10 text-center md:pt-16"
+        className="pulso-portada-tapa flex flex-col items-start gap-6 pt-4 md:pt-10"
       >
-        <PulsoLogo className="scale-125 md:scale-[1.6]" iconClassName="h-6 w-11" />
+        <PulsoLogo large />
 
-        <h1 className="font-display max-w-2xl text-3xl font-semibold tracking-tight text-text-primary md:text-5xl">
+        <h1 className="pulso-lema max-w-xl">
           {t('home.title')}
         </h1>
-        <p className="max-w-xl text-balance text-sm text-text-secondary md:text-base">{t('home.subtitle')}</p>
+        <p className="max-w-lg text-sm text-text-secondary md:text-base">{t('home.subtitle')}</p>
 
-        <div className="flex flex-wrap items-center justify-center gap-2">
+        <div className="flex flex-wrap items-center gap-2">
           <Badge variant="realtime" size="md" live>
             {t('home.badgeLiveData')}
           </Badge>
@@ -92,7 +91,7 @@ export function Home(): JSX.Element {
           </Badge>
         </div>
 
-        <div className="mt-2 flex flex-wrap items-center justify-center gap-3">
+        <div className="mt-2 flex flex-wrap items-center gap-3">
           <Button variant="primary" size="lg" onClick={() => navigate('/market')}>
             {t('home.ctaExplore')}
           </Button>
@@ -102,13 +101,14 @@ export function Home(): JSX.Element {
         </div>
       </motion.section>
 
-      <section className="grid gap-4 pb-16 sm:grid-cols-2 lg:grid-cols-3">
+      <section className="pulso-portada-modulos">
         {PREVIEW_MODULES.map((module, i) => {
           const label = t(module.labelKey)
           const isMarketPreview = module.id === 'mercado'
           return (
             <motion.div
               key={module.id}
+              className={cn('pulso-portada-modulo', isMarketPreview && 'pulso-portada-mercado')}
               initial={{ opacity: 0, y: 10 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.4, delay: 0.15 + i * 0.08, ease: [0.16, 1, 0.3, 1] }}
@@ -134,9 +134,8 @@ export function Home(): JSX.Element {
         })}
       </section>
 
-      <footer className="flex items-center justify-center gap-2 pb-10 text-text-muted">
-        <PulseIcon variant="flat" className="h-4 w-10" />
-        <span className="text-xs">{t('home.footerTag')}</span>
+      <footer className="pulso-portada-pie pb-10">
+        <span className="text-xs text-text-muted">{t('home.footerTag')}</span>
       </footer>
 
       <HowItWorksModal

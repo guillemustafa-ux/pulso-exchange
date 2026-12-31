@@ -164,7 +164,7 @@ export function Watchlist(): JSX.Element {
                     e.stopPropagation()
                     navigate('/alerts')
                   }}
-                  className="rounded-full bg-violet/15 px-2.5 py-1 text-xs font-medium text-violet transition-colors hover:bg-violet/25"
+                  className="rounded-sm bg-violet/15 px-2.5 py-1 text-xs font-medium text-text-primary transition-colors hover:bg-violet/25"
                 >
                   {t('watchlist.alertCount', { count: alertCount })}
                 </button>

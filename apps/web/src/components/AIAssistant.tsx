@@ -126,8 +126,8 @@ export function AIAssistant(): JSX.Element {
             transition={{ duration: 0.2, ease: [0.16, 1, 0.3, 1] }}
             aria-label={t('aiAssistant.openAria')}
             className={cn(
-              'fixed bottom-20 right-4 z-modal flex h-14 w-14 items-center justify-center rounded-full',
-              'bg-brand-gradient text-white shadow-glow-magenta',
+              'fixed bottom-20 right-4 z-modal flex h-14 w-14 items-center justify-center rounded-md',
+              'bg-violet text-bg-void',
               'transition-[filter] duration-200 hover:brightness-110 active:brightness-95',
               'focus-visible:outline-none focus-visible:shadow-focus-ring',
               'md:bottom-6 md:right-8',
@@ -159,7 +159,7 @@ export function AIAssistant(): JSX.Element {
               role="dialog"
               aria-modal="true"
               aria-label={t('aiAssistant.panelAria')}
-              className="fixed inset-y-0 right-0 z-modal flex w-full flex-col border-l border-border-subtle bg-surface-1/95 backdrop-blur-xl sm:max-w-sm"
+              className="fixed inset-y-0 right-0 z-modal flex w-full flex-col border-l border-border-subtle bg-surface-1 sm:max-w-sm"
             >
               <header className="flex items-center justify-between gap-3 border-b border-border-subtle px-4 py-4">
                 <div className="flex items-center gap-2">
@@ -210,7 +210,7 @@ export function AIAssistant(): JSX.Element {
                       disabled={loading}
                       onClick={() => void handleAsk(q)}
                       className={cn(
-                        'rounded-full border border-border-subtle px-3 py-1.5 text-xs text-text-secondary',
+                        'rounded-sm border border-border-subtle px-3 py-1.5 text-xs text-text-secondary',
                         'transition-colors duration-150 hover:border-border-default hover:text-text-primary',
                         'disabled:pointer-events-none disabled:opacity-40',
                       )}

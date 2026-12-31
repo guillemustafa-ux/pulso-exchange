@@ -324,7 +324,7 @@ export function Alerts(): JSX.Element {
                 <span className="text-text-tertiary">
                   {alert.condition === 'above' ? '≥' : '≤'} {formatUsd(alert.targetUsd)}
                 </span>{' '}
-                <span className="rounded-full bg-violet/15 px-2 py-0.5 text-xs font-medium text-violet">
+                <span className="rounded-sm bg-violet/15 px-2 py-0.5 text-xs font-medium text-text-primary">
                   {t('alerts.firedBadge')}
                 </span>
               </p>

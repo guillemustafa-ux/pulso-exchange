@@ -86,7 +86,7 @@ function MiniEquityChart({ data }: { data: EquityPoint[] }): JSX.Element {
     )
   }
   const positive = data[data.length - 1].equity >= data[0].equity
-  const color = positive ? '#22D3EE' : '#F43F5E'
+  const color = positive ? '#8BC061' : '#F2B705'
   return (
     <div className="h-12 w-full">
       <ResponsiveContainer width="100%" height="100%">
@@ -109,7 +109,7 @@ function EquityChart({ data }: { data: EquityPoint[] }): JSX.Element {
     )
   }
   const positive = data[data.length - 1].equity >= data[0].equity
-  const color = positive ? '#22D3EE' : '#F43F5E'
+  const color = positive ? '#8BC061' : '#F2B705'
   const formatted = data.map((p) => ({
     ...p,
     label: new Date(p.timestamp).toLocaleTimeString('es-AR', { hour: '2-digit', minute: '2-digit' }),
@@ -118,16 +118,16 @@ function EquityChart({ data }: { data: EquityPoint[] }): JSX.Element {
     <div className="h-64 w-full">
       <ResponsiveContainer width="100%" height="100%">
         <LineChart data={formatted} margin={{ top: 8, right: 12, left: 0, bottom: 0 }}>
-          <CartesianGrid stroke="rgba(139, 92, 246, 0.08)" vertical={false} />
+          <CartesianGrid stroke="rgba(243, 236, 221, 0.06)" vertical={false} />
           <XAxis
             dataKey="label"
-            tick={{ fontSize: 11, fill: '#8B7FAE' }}
-            axisLine={{ stroke: 'rgba(139, 92, 246, 0.22)' }}
+            tick={{ fontSize: 11, fill: '#A3978A' }}
+            axisLine={{ stroke: 'rgba(243, 236, 221, 0.2)' }}
             tickLine={false}
             minTickGap={40}
           />
           <YAxis
-            tick={{ fontSize: 11, fill: '#8B7FAE' }}
+            tick={{ fontSize: 11, fill: '#A3978A' }}
             axisLine={false}
             tickLine={false}
             width={72}
@@ -136,12 +136,12 @@ function EquityChart({ data }: { data: EquityPoint[] }): JSX.Element {
           />
           <Tooltip
             contentStyle={{
-              background: '#1A1035',
-              border: '1px solid rgba(139, 92, 246, 0.22)',
+              background: '#1F1815',
+              border: '1px solid rgba(243, 236, 221, 0.2)',
               borderRadius: 8,
               fontSize: 12,
             }}
-            labelStyle={{ color: '#C4B5FD' }}
+            labelStyle={{ color: '#D1C7B8' }}
             formatter={(value) => [formatUsd(Number(value)), 'Equity']}
           />
           <Line type="monotone" dataKey="equity" stroke={color} strokeWidth={2} dot={false} isAnimationActive={false} />
@@ -217,7 +217,7 @@ function ModalShell({
           transition={{ duration: 0.28, ease: [0.16, 1, 0.3, 1] }}
           onClick={(e) => e.stopPropagation()}
           className={cn(
-            'relative flex max-h-[90dvh] w-full flex-col overflow-y-auto rounded-xl border border-border-default bg-surface-1/95 p-5 shadow-raised backdrop-blur-xl md:p-6',
+            'relative flex max-h-[90dvh] w-full flex-col overflow-y-auto rounded-xl border border-border-default bg-surface-1 p-5 shadow-raised md:p-6',
             maxWidth,
           )}
         >
@@ -461,7 +461,7 @@ function CreateBotWizard({
                   type="button"
                   onClick={() => updatePar(p)}
                   className={cn(
-                    'rounded-full border px-2.5 py-1 text-[11px] font-medium transition-colors duration-150',
+                    'rounded-sm border px-2.5 py-1 text-[11px] font-medium transition-colors duration-150',
                     state.par === p
                       ? 'border-border-emphasis bg-violet/15 text-text-primary'
                       : 'border-border-subtle text-text-tertiary hover:border-border-default',

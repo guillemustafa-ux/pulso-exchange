@@ -8,8 +8,9 @@ type ButtonSize = 'sm' | 'md' | 'lg'
 
 const VARIANT_CLASS: Record<ButtonVariant, string> = {
   primary: cn(
-    'bg-brand-gradient text-white',
-    'hover:shadow-glow-magenta hover:brightness-110',
+    // Negro sobre rojo: 5,1:1. En blanco no llega a 4,5:1.
+    'bg-violet text-bg-void',
+    'hover:bg-magenta',
     'active:brightness-95',
   ),
   secondary: cn(
@@ -18,16 +19,16 @@ const VARIANT_CLASS: Record<ButtonVariant, string> = {
     'active:bg-surface-2',
   ),
   danger: cn(
-    'bg-negative text-white',
-    'hover:shadow-glow-red hover:brightness-110',
+    'bg-negative text-bg-void',
+    'hover:brightness-110',
     'active:brightness-95',
   ),
 }
 
-const SPINNER_COLOR: Record<ButtonVariant, 'violet' | 'white'> = {
-  primary: 'white',
+const SPINNER_COLOR: Record<ButtonVariant, 'violet' | 'ink'> = {
+  primary: 'ink',
   secondary: 'violet',
-  danger: 'white',
+  danger: 'ink',
 }
 
 const SIZE_CLASS: Record<ButtonSize, string> = {
@@ -46,10 +47,9 @@ export interface ButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> {
 }
 
 /**
- * CTA de marca (primary = gradiente violeta→magenta), acción secundaria
- * "ghost" que no compite visualmente, y danger para acciones destructivas
- * (unstake, eliminar bot). El glow de hover es la única fuente de "brillo":
- * nunca sombra dura + glow al mismo tiempo.
+ * CTA de marca (primary = rojo plano con letra negra), acción secundaria
+ * "ghost" que no compite visualmente, y danger en mostaza para acciones
+ * destructivas (unstake, eliminar bot), así no se confunde con la marca.
  */
 export const Button = forwardRef<HTMLButtonElement, ButtonProps>(function Button(
   { className, variant = 'primary', size = 'md', loading = false, disabled, children, ...rest },
@@ -64,7 +64,7 @@ export const Button = forwardRef<HTMLButtonElement, ButtonProps>(function Button
       disabled={isDisabled}
       aria-busy={loading || undefined}
       className={cn(
-        'inline-flex items-center justify-center rounded-md font-medium font-sans',
+        'inline-flex items-center justify-center rounded-md font-medium pulso-boton',
         'transition-[box-shadow,border-color,background-color,filter] duration-200 ease-[cubic-bezier(0.16,1,0.3,1)]',
         'focus-visible:outline-none focus-visible:shadow-focus-ring',
         'disabled:pointer-events-none disabled:opacity-40',

@@ -27,10 +27,10 @@ export interface LinePoint {
 }
 
 /** Mismos colores que las velas de CoinDetail; el volumen va translúcido. */
-export const UP_COLOR = '#22D3EE'
-export const DOWN_COLOR = '#F43F5E'
-const VOLUME_UP = 'rgba(34, 211, 238, 0.35)'
-const VOLUME_DOWN = 'rgba(244, 63, 94, 0.35)'
+export const UP_COLOR = '#8BC061'
+export const DOWN_COLOR = '#F2B705'
+const VOLUME_UP = 'rgba(139, 192, 97, 0.35)'
+const VOLUME_DOWN = 'rgba(242, 183, 5, 0.35)'
 
 /** Ordena ascendente y dedupea por timestamp — lightweight-charts exige series estrictamente crecientes. */
 function dedupeSorted<T extends { time: UTCTimestamp }>(items: T[]): T[] {

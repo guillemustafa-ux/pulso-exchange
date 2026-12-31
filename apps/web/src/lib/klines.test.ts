@@ -49,8 +49,8 @@ describe('toVolumes', () => {
       mkKline({ open_time: 1_700_000_120_000, volume: null }), // fallback CoinGecko
     ])
     expect(bars).toHaveLength(2)
-    expect(bars[0].color).toContain('34, 211, 238') // cyan (up)
-    expect(bars[1].color).toContain('244, 63, 94') // rose (down)
+    expect(bars[0].color).toContain('139, 192, 97') // green (up)
+    expect(bars[1].color).toContain('242, 183, 5') // mustard (down)
   })
 })
 

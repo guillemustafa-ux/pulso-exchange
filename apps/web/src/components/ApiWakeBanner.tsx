@@ -30,7 +30,7 @@ export function ApiWakeBanner(): JSX.Element | null {
   return (
     <div
       role="status"
-      className="flex items-center justify-center gap-2 border-b border-border-subtle bg-surface-1/90 px-4 py-2 text-xs text-text-secondary backdrop-blur-xl"
+      className="flex items-center justify-center gap-2 border-b border-border-subtle bg-surface-1 px-4 py-2 text-xs text-text-secondary"
     >
       <Spinner size="sm" color="violet" label={t('common.apiWaking')} />
       <span>{t('common.apiWaking')}</span>

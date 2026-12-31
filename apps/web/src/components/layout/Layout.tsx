@@ -22,17 +22,15 @@ export interface LayoutProps {
 }
 
 /**
- * Isotipo de marca: PulseIcon (traza de latido) + wordmark en gradiente
- * violeta→magenta. Reusado en el sidebar, el header mobile y la pantalla
- * de inicio.
+ * Logo de Pulso: la palabra con relieve macizo y el latido hecho a mano.
+ * Chico en el sidebar y el header mobile; `large` en la portada, con el
+ * latido clavado sobre la palabra como en la web de Pulso.
  */
-export function PulsoLogo({ className, iconClassName }: { className?: string; iconClassName?: string }): JSX.Element {
+export function PulsoLogo({ className, large = false }: { className?: string; large?: boolean }): JSX.Element {
   return (
-    <div className={cn('flex items-center gap-2', className)}>
-      <PulseIcon className={cn('h-5 w-9 text-violet', iconClassName)} />
-      <span className="font-display bg-brand-gradient bg-clip-text text-lg font-bold tracking-tight text-transparent">
-        PULSO
-      </span>
+    <div className={cn('pulso-logo', large && 'pulso-logo--grande', className)}>
+      <span className="pulso-logo-texto">PULSO</span>
+      <PulseIcon className="pulso-logo-latido" />
     </div>
   )
 }
@@ -64,12 +62,12 @@ function NavButton({
       )}
     >
       {active && !compact && (
-        <span className="absolute left-0 top-1/2 h-5 w-0.5 -translate-y-1/2 rounded-full bg-brand-gradient" />
+        <span className="absolute inset-y-0 left-0 w-[3px] bg-violet" />
       )}
       {active && (
         <span
           className={cn(
-            'absolute inset-0 -z-10 rounded-md bg-surface-2/70',
+            'absolute inset-0 -z-10 bg-surface-2',
             !compact && 'ml-0',
           )}
         />
@@ -83,7 +81,7 @@ function NavButton({
 function Sidebar({ activeId, onNavigate }: { activeId: string; onNavigate: (id: string) => void }): JSX.Element {
   const { t } = useTranslation()
   return (
-    <aside className="sticky top-0 hidden h-dvh w-[220px] shrink-0 flex-col border-r border-border-subtle bg-bg-void/40 backdrop-blur-xl md:flex">
+    <aside className="sticky top-0 hidden h-dvh w-[220px] shrink-0 flex-col border-r border-border-subtle bg-bg-void md:flex">
       <div className="px-5 py-6">
         <PulsoLogo />
       </div>
@@ -102,7 +100,7 @@ function Sidebar({ activeId, onNavigate }: { activeId: string; onNavigate: (id: 
 function Header({ activeLabel }: { activeLabel: string | undefined }): JSX.Element {
   const { t } = useTranslation()
   return (
-    <header className="sticky top-0 z-sticky flex h-16 items-center justify-between gap-3 border-b border-border-subtle bg-bg-void/60 px-4 backdrop-blur-xl md:px-8">
+    <header className="sticky top-0 z-sticky flex h-16 items-center justify-between gap-3 border-b border-border-subtle bg-bg-void px-4 md:px-8">
       <div className="flex items-center gap-3 md:hidden">
         <PulsoLogo />
       </div>
@@ -137,7 +135,7 @@ function BottomNav({ activeId, onNavigate }: { activeId: string; onNavigate: (id
       <nav
         className={cn(
           'fixed inset-x-0 bottom-0 z-sticky flex items-stretch justify-around border-t border-border-subtle',
-          'bg-bg-void/85 px-1 pb-[env(safe-area-inset-bottom)] backdrop-blur-xl md:hidden',
+          'bg-bg-void px-1 pb-[env(safe-area-inset-bottom)] md:hidden',
         )}
       >
         {primary.map((item) => (
@@ -226,7 +224,7 @@ function BottomNav({ activeId, onNavigate }: { activeId: string; onNavigate: (id
 
 /**
  * Shell de la app: sidebar en desktop, bottom nav en mobile, header sticky
- * y fondo ambient (grid + starfield) compartido por todas las secciones.
+ * y fondo ambient (papel milimetrado) compartido por todas las secciones.
  */
 export function Layout({ children, activeId = 'mercado', onNavigate, className }: LayoutProps): JSX.Element {
   const { t } = useTranslation()

@@ -15,14 +15,14 @@ import App from './App.tsx'
 const queryClient = new QueryClient()
 
 /**
- * Tema del modal de RainbowKit: dark + acento violeta de marca (#8B5CF6),
+ * Tema del modal de RainbowKit: dark + acento rojo de marca (#FF2412),
  * a tono con el resto del design system (ver `src/tokens/index.ts`).
  */
 const rainbowKitTheme = darkTheme({
-  accentColor: '#8B5CF6',
-  accentColorForeground: '#F5F3FF',
-  borderRadius: 'medium',
-  overlayBlur: 'small',
+  accentColor: '#FF2412',
+  accentColorForeground: '#0F0D0B',
+  borderRadius: 'small',
+  overlayBlur: 'none',
 })
 
 createRoot(document.getElementById('root')!).render(

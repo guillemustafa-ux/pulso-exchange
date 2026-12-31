@@ -5,27 +5,26 @@ import { cn } from '../../lib/cn'
 type GlowColor = 'violet' | 'magenta' | 'cyan' | 'none'
 
 const GLOW_CLASS: Record<GlowColor, string> = {
-  violet: 'hover:shadow-glow-violet hover:border-border-emphasis',
-  magenta: 'hover:shadow-glow-magenta hover:border-[rgba(236,72,153,0.45)]',
-  cyan: 'hover:shadow-glow-cyan hover:border-[rgba(34,211,238,0.45)]',
+  violet: 'hover:border-border-emphasis',
+  magenta: 'hover:border-border-emphasis',
+  cyan: 'hover:border-border-emphasis',
   none: '',
 }
 
 export interface CardProps extends HTMLAttributes<HTMLDivElement> {
   /**
-   * Color del glow en hover. `'none'` desactiva el efecto por completo
+   * Borde de marca en hover. `'none'` desactiva el efecto por completo
    * (para cards no interactivas, ej. dentro de una tabla).
    * @default 'violet'
    */
   glow?: GlowColor
-  /** Quita blur + padding para usar la Card como contenedor "crudo" (ej. Table). */
+  /** Quita el padding para usar la Card como contenedor "crudo" (ej. Table). */
   bare?: boolean
 }
 
 /**
- * Superficie base de PULSO: glassmorphism (blur + borde translúcito 1px)
- * sobre el fondo violeta-negro, con un glow de marca que aparece al pasar
- * el mouse — nunca decorativo por defecto, solo responde a interacción.
+ * Superficie base de PULSO: placa maciza con filete de 1px sobre el papel
+ * milimetrado. Al pasar el mouse el filete se pone rojo, sin brillo.
  *
  * Si se pasa `onClick`, la card se vuelve operable por teclado (Home,
  * Education, Bots la usan como card clickeable): `role="button"`,
@@ -63,7 +62,7 @@ export const Card = forwardRef<HTMLDivElement, CardProps>(function Card(
       role={interactive ? (role ?? 'button') : role}
       tabIndex={interactive ? (tabIndex ?? 0) : tabIndex}
       className={cn(
-        'relative min-w-0 rounded-lg border border-border-subtle bg-surface-1/70 backdrop-blur-xl',
+        'relative min-w-0 rounded-lg border border-border-subtle bg-surface-1',
         'shadow-card transition-[box-shadow,border-color] duration-300 ease-[cubic-bezier(0.16,1,0.3,1)]',
         !bare && 'p-5',
         GLOW_CLASS[glow],

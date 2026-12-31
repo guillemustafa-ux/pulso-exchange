@@ -10,7 +10,7 @@ import { IconWallet } from './icons/Icon'
  * Día 1 en el header. Usa `ConnectButton.Custom` para mantener el look del
  * design system (`Button` secondary) en vez del botón default de RainbowKit;
  * el modal de conexión/cuenta sigue siendo el de RainbowKit (temeado en
- * `main.tsx` con `darkTheme` + acento violeta).
+ * `main.tsx` con `darkTheme` + acento rojo).
  *
  * Estado conectado: `account.displayName` ya resuelve a ENS si existe, o a
  * la address truncada (`0x1234…abcd`) si no.

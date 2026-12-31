@@ -1,8 +1,9 @@
-/* Space Grotesk (display/títulos) + Inter (texto). Pesos acotados a los que
+/* Las tipos de Pulso: Bricolage Grotesque (títulos), IBM Plex Sans (texto),
+   IBM Plex Mono (cifras y botones) y Caveat (el lema a mano). Pesos acotados a los que
    realmente se usan para no pagar payload de más. Tiene que ir ANTES que
    @import "tailwindcss" — cualquier @import debe preceder al resto de las
    reglas, y ese import ya expande a CSS real. */
-@import url("https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500&family=Caveat:wght@600&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap");
 
 @import "tailwindcss";
 @config "../../tailwind.config.ts";
@@ -12,33 +13,35 @@
 
   /* Tokens espejados como CSS vars — para consumo fuera de Tailwind
      (framer-motion, lightweight-charts, RainbowKit theme, estilos inline). */
-  --pulso-bg-void: #0a0118;
-  --pulso-bg-deep: #0d0221;
+  --pulso-bg-void: #0f0d0b;
+  --pulso-bg-deep: #0f0d0b;
 
-  --pulso-surface-1: #120b27;
-  --pulso-surface-2: #1a1035;
-  --pulso-surface-3: #241748;
+  --pulso-surface-1: #17120f;
+  --pulso-surface-2: #1f1815;
+  --pulso-surface-3: #2a201c;
 
-  --pulso-border-subtle: rgba(139, 92, 246, 0.12);
-  --pulso-border-default: rgba(139, 92, 246, 0.22);
-  --pulso-border-emphasis: rgba(168, 85, 247, 0.45);
-  --pulso-border-focus: #a855f7;
+  --pulso-border-subtle: rgba(243, 236, 221, 0.1);
+  --pulso-border-default: rgba(243, 236, 221, 0.2);
+  --pulso-border-emphasis: rgba(255, 36, 18, 0.6);
+  --pulso-border-focus: #ff5b35;
 
-  --pulso-text-primary: #f5f3ff;
-  --pulso-text-secondary: #c4b5fd;
-  --pulso-text-tertiary: #8b7fae;
-  --pulso-text-muted: #5b5478;
+  --pulso-text-primary: #f3ecdd;
+  --pulso-text-secondary: #d1c7b8;
+  --pulso-text-tertiary: #a3978a;
+  --pulso-text-muted: #8a7d70;
 
-  --pulso-violet: #8b5cf6;
-  --pulso-purple: #a855f7;
-  --pulso-magenta: #ec4899;
-  --pulso-fuchsia: #ff2e9f;
+  --pulso-violet: #ff2412;
+  --pulso-purple: #ff2412;
+  --pulso-magenta: #ff5b35;
+  --pulso-fuchsia: #ff5b35;
 
-  --pulso-positive: #22d3ee;
-  --pulso-negative: #f43f5e;
+  --pulso-positive: #8bc061;
+  --pulso-negative: #f2b705;
 
-  --pulso-font-display: "Space Grotesk", "Inter", system-ui, sans-serif;
-  --pulso-font-text: "Inter", system-ui, sans-serif;
+  --pulso-font-display: "Bricolage Grotesque", "Segoe UI", system-ui, sans-serif;
+  --pulso-font-text: "IBM Plex Sans", "Segoe UI", system-ui, sans-serif;
+  --pulso-font-mono: "IBM Plex Mono", ui-monospace, Consolas, monospace;
+  --pulso-font-hand: "Caveat", "Segoe Print", cursive;
 
   --pulso-ease-out: cubic-bezier(0.16, 1, 0.3, 1);
 }
@@ -54,11 +57,7 @@ html {
 body {
   margin: 0;
   min-height: 100dvh;
-  /* Sin `background-attachment: fixed`: solo pinta hasta la altura del
-     viewport y deja un vacío negro debajo en páginas más largas que una
-     pantalla. El fondo cubre todo el documento y se desplaza con el resto. */
-  background: linear-gradient(160deg, var(--pulso-bg-void) 0%, var(--pulso-bg-deep) 60%, var(--pulso-surface-1) 100%);
-  background-color: var(--pulso-surface-1);
+  background: var(--pulso-bg-void);
   color: var(--pulso-text-primary);
   font-family: var(--pulso-font-text);
   -webkit-font-smoothing: antialiased;
@@ -71,7 +70,9 @@ h3,
 h4,
 .font-display {
   font-family: var(--pulso-font-display);
-  letter-spacing: -0.01em;
+  /* Bricolage va en 500, nunca en negrita: así se escribe Pulso. */
+  font-weight: 500;
+  letter-spacing: -0.015em;
 }
 
 /* Toda cifra de precio/porcentaje va con tabular-nums (clase Tailwind
@@ -81,12 +82,13 @@ h4,
 }
 
 ::selection {
-  background: rgba(168, 85, 247, 0.35);
-  color: var(--pulso-text-primary);
+  background: var(--pulso-violet);
+  color: var(--pulso-bg-void);
 }
 
-/* Grid + starfield sutil de fondo, mencionado en la identidad visual.
-   Aplicar en el contenedor raíz (ver Layout), nunca en cada card. */
+/* Papel milimetrado, el mismo de la web de Pulso: cuadros de 8px y cada cinco
+   una línea más marcada, como el papel de un electro. Aplicar en el contenedor
+   raíz (ver Layout), nunca en cada card. */
 .pulso-ambient {
   position: relative;
   isolation: isolate;
@@ -99,33 +101,17 @@ h4,
   z-index: -2;
   pointer-events: none;
   background-image:
-    linear-gradient(rgba(139, 92, 246, 0.05) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(139, 92, 246, 0.05) 1px, transparent 1px);
-  background-size: 48px 48px;
-  -webkit-mask-image: radial-gradient(ellipse 80% 60% at 50% 0%, #000 40%, transparent 90%);
-  mask-image: radial-gradient(ellipse 80% 60% at 50% 0%, #000 40%, transparent 90%);
-}
-
-.pulso-ambient::after {
-  content: "";
-  position: fixed;
-  inset: 0;
-  z-index: -1;
-  pointer-events: none;
-  background-image:
-    radial-gradient(1px 1px at 20% 30%, rgba(245, 243, 255, 0.5), transparent),
-    radial-gradient(1px 1px at 65% 15%, rgba(245, 243, 255, 0.35), transparent),
-    radial-gradient(1.5px 1.5px at 85% 55%, rgba(245, 243, 255, 0.4), transparent),
-    radial-gradient(1px 1px at 40% 75%, rgba(245, 243, 255, 0.3), transparent),
-    radial-gradient(1.5px 1.5px at 10% 85%, rgba(245, 243, 255, 0.35), transparent),
-    radial-gradient(1px 1px at 92% 80%, rgba(245, 243, 255, 0.3), transparent);
-  opacity: 0.6;
+    linear-gradient(rgba(243, 236, 221, 0.045) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(243, 236, 221, 0.045) 1px, transparent 1px),
+    linear-gradient(rgba(243, 236, 221, 0.018) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(243, 236, 221, 0.018) 1px, transparent 1px);
+  background-size: 40px 40px, 40px 40px, 8px 8px, 8px 8px;
 }
 
 /* Scrollbar estilizado */
 * {
   scrollbar-width: thin;
-  scrollbar-color: var(--pulso-border-emphasis) transparent;
+  scrollbar-color: var(--pulso-border-default) transparent;
 }
 
 ::-webkit-scrollbar {
@@ -138,14 +124,14 @@ h4,
 }
 
 ::-webkit-scrollbar-thumb {
-  background-color: rgba(139, 92, 246, 0.3);
+  background-color: rgba(243, 236, 221, 0.22);
   border-radius: 9999px;
   border: 2px solid transparent;
   background-clip: content-box;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background-color: rgba(168, 85, 247, 0.5);
+  background-color: rgba(243, 236, 221, 0.4);
   background-clip: content-box;
 }
 
@@ -171,5 +157,165 @@ h4,
    clase y se ven idénticos, este es solo el piso mínimo garantizado). */
 :focus-visible {
   outline: none;
-  box-shadow: 0 0 0 3px rgba(168, 85, 247, 0.55);
+  box-shadow: 0 0 0 2px var(--pulso-bg-void), 0 0 0 4px var(--pulso-border-focus);
+}
+
+/* ---------------------------------------------------------------------------
+   La mano de Pulso
+   --------------------------------------------------------------------------- */
+
+/* Toda cifra va en Plex Mono: columnas que alinean y aire de planilla. */
+.tabular-nums {
+  font-family: var(--pulso-font-mono);
+  letter-spacing: -0.02em;
+}
+
+.pulso-boton,
+.pulso-etiqueta {
+  font-family: var(--pulso-font-mono);
+  letter-spacing: -0.02em;
+}
+
+/* Logo: "pulso" en minúscula con relieve macizo (sin sombra difusa) y el
+   latido dibujado a mano. Chico, el latido va al lado; grande, va clavado
+   sobre la palabra como en la tapa de la web de Pulso. */
+.pulso-logo {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.pulso-logo-texto {
+  font-family: var(--pulso-font-display);
+  font-size: 1.625rem;
+  font-weight: 500;
+  line-height: 1;
+  letter-spacing: -0.02em;
+  text-transform: lowercase;
+  color: var(--pulso-text-primary);
+  text-shadow: 0 1px 0 #96170b, 0 2px 0 #96170b;
+}
+
+.pulso-logo-latido {
+  width: 2.5rem;
+  overflow: visible;
+  color: var(--pulso-violet);
+}
+
+.pulso-logo--grande {
+  display: inline-block;
+}
+
+.pulso-logo--grande .pulso-logo-texto {
+  display: block;
+  font-size: clamp(6.5rem, 13vw, 10.5rem);
+  text-shadow:
+    0 1px 0 #96170b,
+    0 2px 0 #96170b,
+    0 3px 0 #96170b,
+    0 4px 0 #96170b,
+    0 5px 0 #96170b,
+    0 6px 0 #96170b,
+    0 7px 0 #96170b;
+}
+
+.pulso-logo--grande .pulso-logo-latido {
+  position: absolute;
+  left: 24.5%;
+  top: 24%;
+  width: 55%;
+  animation: none;
+}
+
+/* Portada: a la izquierda la marca y lo que es, a la derecha el mercado de
+   verdad; abajo el resto como renglones, no como tarjetas iguales. */
+.pulso-portada {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 2.5rem;
+}
+
+.pulso-portada-modulos {
+  display: grid;
+  gap: 0;
+}
+
+.pulso-portada-modulo:not(.pulso-portada-mercado) > * {
+  border-width: 1px 0 0;
+  border-color: var(--pulso-border-default);
+  border-radius: 0;
+  background: transparent;
+  padding: 1.25rem 0;
+}
+
+.pulso-portada-modulo:not(.pulso-portada-mercado) > *:hover {
+  border-color: var(--pulso-violet);
+}
+
+.pulso-portada-mercado {
+  margin-bottom: 2rem;
+}
+
+.pulso-portada-mercado > * {
+  border-top: 3px solid var(--pulso-violet);
+}
+
+.pulso-portada-mercado li {
+  padding: 0.625rem 0;
+  font-size: 0.9375rem;
+}
+
+.pulso-portada-mercado li + li {
+  border-top: 1px solid var(--pulso-border-subtle);
+}
+
+.pulso-portada-mercado ul {
+  gap: 0;
+}
+
+@media (min-width: 1024px) {
+  .pulso-portada {
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    column-gap: 3rem;
+    align-items: center;
+  }
+
+  .pulso-portada-tapa {
+    grid-column: 1 / span 7;
+    grid-row: 1;
+  }
+
+  .pulso-portada-modulos {
+    display: contents;
+  }
+
+  .pulso-portada-mercado {
+    grid-column: 8 / span 5;
+    grid-row: 1;
+    margin-bottom: 0;
+  }
+
+  .pulso-portada-modulo:not(.pulso-portada-mercado) {
+    grid-column: span 6;
+    align-self: start;
+  }
+
+  .pulso-portada-pie {
+    grid-column: 1 / -1;
+  }
+}
+
+/* El lema de la portada, escrito a mano y apenas torcido, como el "se
+   construye en voz alta" de la web de Pulso. */
+.pulso-lema {
+  font-family: var(--pulso-font-hand);
+  font-size: clamp(2.5rem, 4.4vw, 3.5rem);
+  font-weight: 600;
+  line-height: 0.95;
+  letter-spacing: 0;
+  text-wrap: balance;
+  color: var(--pulso-violet);
+  transform: rotate(-2deg);
+  transform-origin: 0 50%;
 }

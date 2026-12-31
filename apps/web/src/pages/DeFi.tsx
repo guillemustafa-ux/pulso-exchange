@@ -86,7 +86,7 @@ function FilterChip({
       onClick={onClick}
       aria-pressed={active ? 'true' : 'false'}
       className={cn(
-        'inline-flex h-8 shrink-0 items-center whitespace-nowrap rounded-full border px-3 text-xs font-medium',
+        'inline-flex h-8 shrink-0 items-center whitespace-nowrap rounded-sm border px-3 text-xs font-medium',
         'transition-colors duration-150',
         active
           ? 'border-border-emphasis bg-violet/15 text-text-primary'
