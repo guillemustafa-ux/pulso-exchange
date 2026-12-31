@@ -45,7 +45,7 @@
     "close": "Close"
   },
   "home": {
-    "title": "Learn crypto without risking money.",
+    "title": "Learn about the crypto world without risking your money.",
     "subtitle": "A demo crypto market with no real money: live prices, on-chain staking on Sepolia, and paper-trading bots. We never hold your funds or ask for your seed.",
     "badgeLiveData": "Live data",
     "badgeSepolia": "Sepolia Testnet",

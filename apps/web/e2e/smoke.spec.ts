@@ -33,11 +33,11 @@ test('home: nombre y lema en los tres idiomas, en la vista previa y en la PWA', 
   for (const meta of ['meta[property="og:title"]', 'meta[name="twitter:title"]']) {
     await expect(page.locator(meta)).toHaveAttribute('content', 'Pulso Cripto — Mercado cripto en tiempo real')
   }
-  await expect(page.getByRole('heading', { name: 'Aprendé cripto sin arriesgar plata.' })).toBeVisible()
+  await expect(page.getByRole('heading', { name: 'Aprendé del mundo cripto sin arriesgar tu plata.' })).toBeVisible()
   await page.locator('button', { hasText: /^EN$/ }).first().click()
-  await expect(page.getByRole('heading', { name: 'Learn crypto without risking money.' })).toBeVisible()
+  await expect(page.getByRole('heading', { name: 'Learn about the crypto world without risking your money.' })).toBeVisible()
   await page.locator('button', { hasText: /^PT$/ }).first().click()
-  await expect(page.getByRole('heading', { name: 'Aprenda cripto sem arriscar dinheiro.' })).toBeVisible()
+  await expect(page.getByRole('heading', { name: 'Aprenda sobre o mundo cripto sem arriscar o seu dinheiro.' })).toBeVisible()
   const pwa = await (await page.request.get('/manifest.webmanifest')).json()
   expect([pwa.name, pwa.short_name]).toEqual(['Pulso Cripto', 'Pulso Cripto'])
   const privacidad = await (await page.request.get('/privacidad.html')).text()
