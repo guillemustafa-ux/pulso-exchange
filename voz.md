@@ -1,6 +1,6 @@
 # Voz de Pulso — ejemplos y reglas para redactar borradores
 
-PULSO Exchange se cuenta en el canal @pulso.envozalta, con la misma voz que el resto de Pulso.
+Pulso Cripto se cuenta en el canal @pulso.envozalta, con la misma voz que el resto de Pulso.
 
 ## Posts reales ya publicados
 
@@ -8,7 +8,7 @@ PULSO Exchange se cuenta en el canal @pulso.envozalta, con la misma voz que el r
 
 No espero a que un proyecto esté terminado para mostrarlo. Lo muestro mientras se rompe, mientras lo arreglo, mientras anda por primera vez.
 
-Esto es Pulso: mi bitácora de todo lo que construyo. Un exchange que no es exchange todavía. Un bot que manda alertas a las seis de la mañana. Un sistema que le sirve a otra persona antes de servirme la gloria a mí.
+Esto es Pulso: mi bitácora de todo lo que construyo. Un mercado cripto que todavía no mueve plata real. Un bot que manda alertas a las seis de la mañana. Un sistema que le sirve a otra persona antes de servirme la gloria a mí.
 
 Lo construyo con un equipo de agentes de IA. No lo escondo — es parte de cómo laburo hoy, y me parece que esconderlo sería mentirles.
 
@@ -18,7 +18,7 @@ Si estás armando lo tuyo — una app, un changuito de código, un negocio, lo q
 
 Bienvenidos a Pulso. El latido de lo que estoy construyendo, todos los días.
 
-### Post #2 — avance de Exchange (15/07/2026)
+### Post #2 — avance de Pulso Cripto (15/07/2026)
 
 La web ya se puede probar: entrás y tenés el sidebar completo — Mercado, Trading, Staking, Bots — corriendo con datos reales sobre Sepolia testnet, sin pedirte nunca la seed.
 

@@ -5,7 +5,7 @@
  * de Tailwind con estos mismos valores: no declarar hex/px sueltos en
  * componentes, siempre referenciar un token (directo o vía clase Tailwind).
  *
- * Identidad: exchange non-custodial futurista-neón. Fondo violeta-negro
+ * Identidad: mercado cripto non-custodial futurista-neón. Fondo violeta-negro
  * profundo (#0A0118 → #0D0221), superficies en glassmorphism, acentos neón
  * violeta→magenta, cian solo para variaciones positivas y rojo para negativas.
  *

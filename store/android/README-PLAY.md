@@ -1,4 +1,7 @@
-# PULSO → Google Play — guía completa
+# Pulso Cripto → Google Play — guía completa
+
+> El paquete 1.0.0 (`.aab` y `.apk`) se firmó antes del cambio de nombre y todavía se llama PULSO.
+> Regenerarlo y firmarlo de nuevo antes de subirlo.
 
 Estado del paquete (2026-07-10): **TODO listo para subir**. Falta solo la cuenta
 de Google Play Developer (USD 25, una vez) y el closed testing obligatorio.

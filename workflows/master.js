@@ -1,6 +1,6 @@
 export const meta = {
   name: 'pulso-master',
-  description: 'PULSO exchange: orquesta los 5 días de construcción secuencialmente, acumula estado entre días',
+  description: 'PULSO: orquesta los 5 días de construcción secuencialmente, acumula estado entre días',
   phases: [
     { title: 'Día 1 — Scaffold + Mercado' },
     { title: 'Día 2 — Contratos Solidity' },

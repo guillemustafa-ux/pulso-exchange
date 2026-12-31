@@ -1,4 +1,4 @@
-# PULSO
+# Pulso Cripto
 
 [![CI](https://github.com/guillemustafa-ux/pulso-exchange/actions/workflows/ci.yml/badge.svg)](https://github.com/guillemustafa-ux/pulso-exchange/actions/workflows/ci.yml)
 ![Tests](https://img.shields.io/badge/tests-20%20passing-brightgreen)
@@ -7,12 +7,12 @@
 ![FastAPI](https://img.shields.io/badge/FastAPI-Python-009688?logo=fastapi)
 ![i18n](https://img.shields.io/badge/i18n-ES%20%7C%20EN%20%7C%20PT-blueviolet)
 
-**ES** — PULSO es un exchange cripto *non-custodial* de demostración: mercado en vivo,
+**ES** — Pulso Cripto es un mercado cripto *non-custodial* de demostración, sin plata real: precios en vivo,
 ranking DeFi, comparador Earn Argentina, staking on-chain en Sepolia, bots de paper
 trading y un asistente de IA — todo servido por un backend propio que nunca expone tus
 claves ni pide tu seed.
 
-**EN** — PULSO is a non-custodial crypto exchange demo: live market data, DeFi
+**EN** — Pulso Cripto is a non-custodial demo crypto market with no real money: live market data, DeFi
 rankings, an Argentina "Earn" comparator, on-chain staking on Sepolia, paper-trading
 bots and an AI assistant — all served through our own backend that never touches your
 keys or asks for your seed phrase.

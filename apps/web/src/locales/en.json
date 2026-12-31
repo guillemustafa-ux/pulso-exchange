@@ -46,7 +46,7 @@
   },
   "home": {
     "title": "Learn crypto without risking money.",
-    "subtitle": "A non-custodial demo exchange: live prices, on-chain staking on Sepolia, and paper-trading bots. We never hold your funds or ask for your seed.",
+    "subtitle": "A demo crypto market with no real money: live prices, on-chain staking on Sepolia, and paper-trading bots. We never hold your funds or ask for your seed.",
     "badgeLiveData": "Live data",
     "badgeSepolia": "Sepolia Testnet",
     "badgePaperTrading": "Paper trading",
@@ -72,7 +72,7 @@
     "learnTitle": "Learn without risking",
     "learnBody": "8 lessons with quizzes, trading bots with 100% simulated capital and demo staking on the Sepolia testnet.",
     "notTitle": "What PULSO is not",
-    "notBody": "It is not a real exchange: it doesn't execute buys or sells with real money, doesn't hold funds, never asks for your seed phrase, and nothing it shows is financial advice."
+    "notBody": "It is not a platform for buying and selling crypto: it doesn't execute buys or sells with real money, doesn't hold funds, never asks for your seed phrase, and nothing it shows is financial advice."
   },
   "market": {
     "title": "Market",
@@ -451,7 +451,7 @@
       "paperBody": "The trading bots (Bots module) don't execute any real order against any exchange. All PnL, positions and history are simulated on real prices for illustrative purposes only.",
       "aiTitle": "AI assistant — educational only.",
       "aiBody": "The assistant (Groq) only responds with the data it sees on screen, never makes up prices or figures, and is forbidden from giving financial advice. None of its answers is an investment recommendation.",
-      "footer": "Nothing in PULSO —not this page, not the rest of the app, not the AI assistant— constitutes financial, legal or tax advice. Use it to learn and to try out the full flow of a non-custodial exchange, not to make real investment decisions."
+      "footer": "Nothing in PULSO —not this page, not the rest of the app, not the AI assistant— constitutes financial, legal or tax advice. Use it to learn and to try out the full flow of a non-custodial crypto market, not to make real investment decisions."
     }
   },
   "education": {

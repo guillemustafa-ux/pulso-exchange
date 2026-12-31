@@ -47,6 +47,26 @@ test('home: nombre y lema en los tres idiomas, en la vista previa y en la PWA', 
   await expect(page.locator('script[src="/medidor.js"]')).toHaveCount(1)
 })
 
+test('la app no se presenta como exchange en ninguno de los tres idiomas', async ({ page }) => {
+  await page.goto('/')
+  const idiomas = [
+    ['ES', /^Mercado cripto de demostración, sin plata real: precios en vivo/, 'Cómo funciona', /^No es una plataforma de compra y venta de criptomonedas:/],
+    ['EN', /^A demo crypto market with no real money: live prices/, 'How it works', /^It is not a platform for buying and selling crypto:/],
+    ['PT', /^Mercado cripto de demonstração, sem dinheiro real: preços ao vivo/, 'Como funciona', /^Não é uma plataforma de compra e venda de criptomoedas:/],
+  ] as const
+  for (const [idioma, subtitulo, boton, aclaracion] of idiomas) {
+    await page.locator('button', { hasText: new RegExp(`^${idioma}$`) }).first().click()
+    await expect(page.getByText(subtitulo)).toBeVisible()
+    await page.getByRole('button', { name: boton }).first().click()
+    await expect(page.getByText(aclaracion)).toBeVisible()
+    await expect(page.locator('body')).not.toContainText(/exchange/i)
+    await page.keyboard.press('Escape')
+    await expect(page.getByText(aclaracion)).toBeHidden()
+  }
+  const pwa = await (await page.request.get('/manifest.webmanifest')).json()
+  expect(pwa.description).toMatch(/^Mercado cripto de demostración, sin plata real:/)
+})
+
 test('home: "Cómo funciona" abre el onboarding y el CTA lleva a Mercado', async ({ page }) => {
   await page.goto('/')
   await page.getByRole('button', { name: 'Cómo funciona' }).click()

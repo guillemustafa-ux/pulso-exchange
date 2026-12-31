@@ -18,7 +18,7 @@ export default defineConfig({
         name: 'Pulso Cripto',
         short_name: 'Pulso Cripto',
         description:
-          'Exchange non-custodial de demostración: precios en vivo, staking on-chain en Sepolia y bots de paper trading.',
+          'Mercado cripto de demostración, sin plata real: precios en vivo, staking on-chain en Sepolia y bots de paper trading.',
         lang: 'es',
         start_url: '/',
         display: 'standalone',

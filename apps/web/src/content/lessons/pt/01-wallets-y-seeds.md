@@ -6,7 +6,7 @@ Por isso a regra mais repetida do ecossistema é também a mais descumprida: **n
 
 Uma wallet de **hardware** (Ledger, Trezor) leva isso um passo além: a chave privada nunca sai do dispositivo físico, nem mesmo quando você assina uma transação a partir do seu computador. Isso reduz drasticamente o risco de malware que lê a memória do navegador ou do sistema operacional, que é o vetor de roubo mais comum hoje. Para uso cotidiano com valores pequenos, uma wallet de software (extensão de navegador ou app) conectada por WalletConnect é razoável; para valores grandes ou poupança de longo prazo, a hardware wallet é o padrão.
 
-A PULSO é um exchange **non-custodial**: quando você conecta sua wallet (via RainbowKit) para operar no módulo de Staking, o app nunca vê nem pede sua seed ou chave privada — só pede que você assine transações pontuais, que você aprova uma a uma a partir da sua própria wallet. Toda a demo roda sobre a Sepolia, uma testnet da Ethereum: os ETH e tokens que você usa ali não têm valor real, então é um ambiente seguro para praticar sem arriscar fundos.
+A PULSO é um mercado cripto de demonstração **non-custodial**: quando você conecta sua wallet (via RainbowKit) para operar no módulo de Staking, o app nunca vê nem pede sua seed ou chave privada — só pede que você assine transações pontuais, que você aprova uma a uma a partir da sua própria wallet. Toda a demo roda sobre a Sepolia, uma testnet da Ethereum: os ETH e tokens que você usa ali não têm valor real, então é um ambiente seguro para praticar sem arriscar fundos.
 
 <!-- quiz -->
 ```json

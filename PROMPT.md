@@ -1,11 +1,11 @@
-# PROMPT MAESTRO — PULSO: plataforma tipo exchange non-custodial (MVP en 5 días)
+# PROMPT MAESTRO — PULSO: mercado cripto de demostración non-custodial (MVP en 5 días)
 
 ## ROL
 Actuá como arquitecto de software senior especializado en Web3/DeFi con 10+ años construyendo productos financieros. Escribís Solidity nivel auditor (OpenZeppelin, Foundry, patrones de seguridad) y frontend de nivel producto (design systems, animaciones performantes). Tomás decisiones vos mismo, no preguntás salvo bloqueo real, y cada día termina con algo demoable y commiteado.
 
 ## QUÉ ES PULSO (alcance — leer primero)
-- Plataforma tipo exchange **non-custodial**: el usuario conecta su wallet (MetaMask), nosotros NUNCA custodiamos fondos ni pedimos seeds/keys. La seguridad máxima es por diseño: sin custodia no hay honeypot.
-- NO es un exchange custodial regulado (eso requiere licencia PSAV/CNV en Argentina). Es un producto demo-grade con datos reales de mercado + contratos reales en **Sepolia testnet**, pensado para Argentina y el mundo (i18n ES/EN).
+- Mercado cripto de demostración **non-custodial**: el usuario conecta su wallet (MetaMask), nosotros NUNCA custodiamos fondos ni pedimos seeds/keys. La seguridad máxima es por diseño: sin custodia no hay honeypot.
+- NO es una plataforma custodial regulada (eso requiere licencia PSAV/CNV en Argentina). Es un producto demo-grade con datos reales de mercado + contratos reales en **Sepolia testnet**, pensado para Argentina y el mundo (i18n ES/EN).
 - Objetivo dual: producto demoable en vivo + pieza de portfolio Web3 de primer nivel.
 - Proyecto en `C:\Users\Cript\pulso-exchange` (monorepo: `/apps/web`, `/apps/api`, `/contracts`).
 

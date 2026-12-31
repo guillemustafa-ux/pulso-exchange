@@ -46,7 +46,7 @@
   },
   "home": {
     "title": "Aprendé cripto sin arriesgar plata.",
-    "subtitle": "Exchange non-custodial de demostración: precios en vivo, staking on-chain en Sepolia y bots de paper trading. Nunca custodiamos fondos ni pedimos tu seed.",
+    "subtitle": "Mercado cripto de demostración, sin plata real: precios en vivo, staking on-chain en Sepolia y bots de paper trading. Nunca custodiamos fondos ni pedimos tu seed.",
     "badgeLiveData": "Datos en vivo",
     "badgeSepolia": "Sepolia Testnet",
     "badgePaperTrading": "Paper trading",
@@ -72,7 +72,7 @@
     "learnTitle": "Aprender sin arriesgar",
     "learnBody": "8 lecciones con quiz, bots de trading con capital 100% simulado y staking de demostración en la testnet Sepolia.",
     "notTitle": "Lo que PULSO no es",
-    "notBody": "No es un exchange real: no ejecuta compras ni ventas con dinero real, no custodia fondos, nunca pide tu seed phrase y nada de lo que muestra es asesoramiento financiero."
+    "notBody": "No es una plataforma de compra y venta de criptomonedas: no ejecuta compras ni ventas con dinero real, no custodia fondos, nunca pide tu seed phrase y nada de lo que muestra es asesoramiento financiero."
   },
   "market": {
     "title": "Mercado",
@@ -451,7 +451,7 @@
       "paperBody": "Los bots de trading (módulo Bots) no ejecutan ninguna orden real contra ningún exchange. Todo el PnL, posiciones e historial son simulados sobre precios reales solo a fines ilustrativos.",
       "aiTitle": "Asistente de IA — solo educativo.",
       "aiBody": "El asistente (Groq) responde únicamente con los datos que ve en pantalla, nunca inventa precios ni cifras, y tiene prohibido dar consejo financiero. Ninguna respuesta suya es una recomendación de inversión.",
-      "footer": "Nada en PULSO —ni esta página, ni el resto de la app, ni el asistente de IA— constituye asesoramiento financiero, legal o fiscal. Usalo para aprender y para probar el flujo completo de un exchange non-custodial, no para tomar decisiones de inversión reales."
+      "footer": "Nada en PULSO —ni esta página, ni el resto de la app, ni el asistente de IA— constituye asesoramiento financiero, legal o fiscal. Usalo para aprender y para probar el flujo completo de un mercado cripto non-custodial, no para tomar decisiones de inversión reales."
     }
   },
   "education": {

@@ -6,7 +6,7 @@ That's why the most repeated rule in the ecosystem is also the most broken one: 
 
 A **hardware** wallet (Ledger, Trezor) takes this one step further: the private key never leaves the physical device, not even when you sign a transaction from your computer. This drastically reduces the risk from malware that reads the browser's or operating system's memory, which is the most common theft vector today. For everyday use with small amounts, a software wallet (browser extension or app) connected via WalletConnect is reasonable; for large amounts or long-term savings, a hardware wallet is the standard.
 
-PULSO is a **non-custodial** exchange: when you connect your wallet (via RainbowKit) to operate in the Staking module, the app never sees or asks for your seed or private key — it only asks you to sign specific transactions, which you approve one by one from your own wallet. The whole demo runs on Sepolia, an Ethereum testnet: the ETH and tokens you use there have no real value, so it's a safe environment to practice without risking funds.
+PULSO is a **non-custodial** demo crypto market: when you connect your wallet (via RainbowKit) to operate in the Staking module, the app never sees or asks for your seed or private key — it only asks you to sign specific transactions, which you approve one by one from your own wallet. The whole demo runs on Sepolia, an Ethereum testnet: the ETH and tokens you use there have no real value, so it's a safe environment to practice without risking funds.
 
 <!-- quiz -->
 ```json

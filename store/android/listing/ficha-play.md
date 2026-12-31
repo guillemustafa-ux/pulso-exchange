@@ -47,7 +47,7 @@ Probá estrategias DCA, Grid y cruce de medias con capital 100% simulado. Aprend
 Pulso Cripto nunca custodia fondos, nunca pide tu seed phrase y no requiere registro. Las funciones on-chain (staking de demostración) corren en la testnet Sepolia, sin dinero real.
 
 ⚠️ IMPORTANTE
-Pulso Cripto es una plataforma educativa y de seguimiento de mercado. No es un exchange real, no ejecuta órdenes de compra/venta con dinero real y nada de lo que muestra constituye asesoramiento financiero.
+Pulso Cripto es una plataforma educativa y de seguimiento de mercado. No es una plataforma de compra y venta de criptomonedas, no ejecuta órdenes de compra/venta con dinero real y nada de lo que muestra constituye asesoramiento financiero.
 ```
 
 ## Categoría y datos de la ficha
